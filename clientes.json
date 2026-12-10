@@ -1,0 +1,15 @@
+{
+  "despacho": "Ramírez Palos & Aréchiga Temores",
+  "clientes": [
+    {
+      "nombre": "Sergio R",
+      "portal": "https://rpat-fichas.github.io/Sergio-R/",
+      "alta": "2026-12-10"
+    },
+    {
+      "nombre": "Familia Villa Ugarte",
+      "portal": "https://rpat-fichas.github.io/Familia-Villa-Ugarte/",
+      "alta": "2026-12-10"
+    }
+  ]
+}

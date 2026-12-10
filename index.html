@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Panel de Clientes · Ramírez Palos &amp; Aréchiga Temores</title>
+    <script src="assets/acceso.js?v=20261210a"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/rpat.css?v=20261210a">
+    <link rel="stylesheet" href="assets/panel.css?v=20261210a">
+</head>
+<body>
+
+    <!-- PANTALLA DE ACCESO -->
+    <div id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+        <div class="lock-card">
+            <div class="logo-wrapper lock-logo-card">
+                <img src="assets/logo-rpat.png" alt="Ramírez Palos &amp; Aréchiga Temores" onerror="this.outerHTML='&lt;span class=&quot;logo-respaldo&quot; style=&quot;display:inline-block&quot;&gt;RPAT&lt;/span&gt;'">
+            </div>
+            <h1 id="lock-title" class="lock-title">Panel de Clientes</h1>
+            <p class="lock-subtitle">Ingrese la clave del despacho para consultar los portales de sus clientes.</p>
+            <form id="lock-form" class="lock-input-group" autocomplete="off">
+                <input type="password" id="lock-password" class="lock-input" placeholder="CLAVE DE ACCESO" aria-label="Clave de acceso" required>
+                <button type="submit" class="lock-btn">Entrar al panel</button>
+            </form>
+            <div id="lock-error" class="lock-error" aria-live="polite"></div>
+            <div class="fidback-mark fidback-mark-lock"><span>Operado por</span> <strong>FID<i>BACK</i></strong></div>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR -->
+    <header class="sticky-nav">
+        <div class="nav-container">
+            <div class="nav-brand-group">
+                <a href="./" class="logo-capsula" aria-label="Inicio">
+                    <img src="assets/logo-rpat.png" alt="Ramírez Palos &amp; Aréchiga Temores" onerror="this.parentNode.classList.add('sin-logo'); this.remove();">
+                    <span class="logo-respaldo">RPAT</span>
+                </a>
+                <span class="nav-divider" aria-hidden="true"></span>
+                <span class="fidback-mark"><span>Operado por</span> <strong>FID<i>BACK</i></strong></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ENCABEZADO -->
+    <section class="hero-header">
+        <div class="hero-container">
+            <div class="hero-pill">
+                <span class="hero-pill-dot"></span>
+                <span>PANEL DE CLIENTES</span>
+            </div>
+            <h1 class="hero-title">Ramírez Palos &amp; Aréchiga Temores</h1>
+            <p class="hero-desc">
+                Todos los portales de fichas técnicas de sus clientes en un solo lugar. Busque un cliente, un banco o un tema y entre directo a su portal o a la ficha.
+            </p>
+        </div>
+    </section>
+
+    <main class="main-content">
+        <section class="card-presentation" id="clientes">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <div class="title-accent-bar"></div>
+                    <h2 class="card-title">Buscador de clientes</h2>
+                </div>
+            </div>
+
+            <div class="panel-kpis">
+                <div class="panel-kpi"><div class="panel-kpi-label">Clientes con portal</div><div class="panel-kpi-value" id="kpi-clientes">—</div></div>
+                <div class="panel-kpi"><div class="panel-kpi-label">Fichas publicadas</div><div class="panel-kpi-value" id="kpi-fichas">—</div></div>
+            </div>
+
+            <label class="idx-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a6275" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="idx-q" placeholder="Buscar por cliente, ficha, banco, tema o palabra clave…" aria-label="Buscar clientes y fichas">
+            </label>
+
+            <div class="idx-layout" id="idx-layout">
+                <div>
+                    <div class="idx-bar">
+                        <span class="idx-count" id="idx-count">Cargando clientes…</span>
+                        <div class="idx-bar-right">
+                            <button type="button" class="btn-filtros-movil" id="btn-filtros-movil">Filtros <span class="filtros-tab-n" id="n-filtros-movil"></span></button>
+                            <select class="idx-select" id="idx-orden" aria-label="Ordenar clientes">
+                                <option value="reciente">Actualizados recientemente</option>
+                                <option value="nombre">Nombre (A-Z)</option>
+                                <option value="fichas">Más fichas primero</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="cli-grid" id="idx-lista"></div>
+                    <p class="idx-empty" id="idx-empty">No hay clientes con esos criterios. <button type="button" id="idx-reset">Limpiar búsqueda y filtros</button></p>
+                    <p class="cli-note">Cada portal pide su propia clave, la misma que tiene el cliente. Los enlaces a una ficha llevan a ella después de ingresar.</p>
+                </div>
+
+                <aside class="filtros-panel" id="filtros-panel" aria-label="Filtros">
+                    <div class="filtros-head">
+                        <span class="filtros-title">Filtros</span>
+                        <button type="button" class="btn-contraer" id="btn-contraer" aria-label="Contraer filtros" title="Contraer filtros">›</button>
+                    </div>
+                    <div class="filtros-body">
+                        <div class="filtro-grupo"><h4>Tema</h4><div id="f-tema"></div></div>
+                        <div class="filtro-grupo"><h4>Estatus</h4><div id="f-estatus"></div></div>
+                        <div class="filtro-grupo"><h4>Lugar</h4><div id="f-lugar"></div></div>
+                        <button type="button" class="btn-limpiar" id="btn-limpiar">Limpiar filtros</button>
+                    </div>
+                    <button type="button" class="filtros-tab" id="filtros-tab" aria-label="Mostrar filtros" title="Mostrar filtros">
+                        <span aria-hidden="true">‹</span>
+                        <span class="filtros-tab-txt">Filtros</span>
+                        <span class="filtros-tab-n" id="n-filtros"></span>
+                    </button>
+                </aside>
+            </div>
+            <div class="filtros-overlay" id="filtros-overlay"></div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logos-stack">
+                <span class="logo-capsula">
+                    <img src="assets/logo-rpat-compacto.png" alt="Ramírez Palos · Abogados Corporativos / Propiedad Intelectual" onerror="this.parentNode.classList.add('sin-logo'); this.remove();">
+                    <span class="logo-respaldo">RPAT</span>
+                </span>
+                <span class="fidback-mark"><span>Operado por</span> <strong>FID<i>BACK</i></strong></span>
+            </div>
+            <div class="footer-texts">
+                <div class="footer-signature">Ramírez Palos &amp; Aréchiga Temores<span>Panel de uso interno del despacho · Operado por FIDBACK</span></div>
+                <div class="footer-copyright">© 2026 Ramírez Palos &amp; Aréchiga Temores — Todos los derechos reservados</div>
+                <p class="footer-disclaimer">
+                    Panel de uso interno. La información de cada cliente se consulta en su portal, con la clave que le corresponde.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* Panel de clientes: lee clientes.json y el fichas.json de cada portal */
+        (function () {
+            var MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+            var GRUPOS = ['tema', 'estatus', 'lugar'];
+            var clientes = [];
+            var sel = { tema: [], estatus: [], lugar: [] };
+            var $ = function (id) { return document.getElementById(id); };
+            var lista = $('idx-lista'), cuenta = $('idx-count'), vacio = $('idx-empty'),
+                q = $('idx-q'), orden = $('idx-orden'), layout = $('idx-layout'),
+                panel = $('filtros-panel'), overlay = $('filtros-overlay');
+
+            function fechaCorta(iso) {
+                var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+                return m ? parseInt(m[3], 10) + ' ' + MESES[parseInt(m[2], 10) - 1] + ' ' + m[1] : (iso || '');
+            }
+            function norm(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+            function el(tag, cls, txt) {
+                var n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (txt != null) n.textContent = txt;
+                return n;
+            }
+            function textoFicha(fi) {
+                return norm([fi.titulo, fi.descripcion, fi.tema, fi.lugar, fi.estatus, fi.etiqueta, (fi.palabras || []).join(' ')].join(' '));
+            }
+            function pasaFiltros(fi) {
+                for (var i = 0; i < GRUPOS.length; i++) {
+                    var g = GRUPOS[i];
+                    if (sel[g].length && sel[g].indexOf(fi[g]) === -1) return false;
+                }
+                return true;
+            }
+            function tarjeta(c, coinciden) {
+                var card = el('article', 'cli-card');
+                card.appendChild(el('h3', 'cli-name', c.nombre));
+                var meta = el('div', 'cli-meta');
+                var n = c.fichas.length;
+                var a = el('span'); a.innerHTML = '<strong>' + n + '</strong> ' + (n === 1 ? 'ficha' : 'fichas'); meta.appendChild(a);
+                if (c.ultima) meta.appendChild(el('span', null, 'Última ficha: ' + fechaCorta(c.ultima)));
+                if (c.error) meta.appendChild(el('span', null, 'No se pudo leer su lista de fichas'));
+                card.appendChild(meta);
+                var temas = {};
+                c.fichas.forEach(function (fi) { if (fi.tema) temas[fi.tema] = 1; });
+                var tw = el('div', 'cli-temas');
+                Object.keys(temas).sort().forEach(function (t) { tw.appendChild(el('span', 'cli-tema', t)); });
+                if (tw.children.length) card.appendChild(tw);
+                if (n) {
+                    var ul = el('ul', 'cli-fichas');
+                    c.fichas.slice().sort(function (x, y) { return (y.fecha || '').localeCompare(x.fecha || ''); }).forEach(function (fi) {
+                        var li = el('li', coinciden && coinciden.indexOf(fi) !== -1 ? 'cli-match' : null);
+                        var link = el('a', null, fi.titulo);
+                        link.href = c.portal + '?f=' + encodeURIComponent(fi.carpeta);
+                        li.appendChild(link);
+                        var t = el('time', null, fechaCorta(fi.fecha)); t.dateTime = fi.fecha || '';
+                        li.appendChild(t);
+                        ul.appendChild(li);
+                    });
+                    card.appendChild(ul);
+                }
+                var go = el('a', 'cli-go', 'Abrir portal →');
+                go.href = c.portal;
+                card.appendChild(go);
+                return card;
+            }
+            function todasLasFichas() {
+                return clientes.reduce(function (acc, c) { return acc.concat(c.fichas); }, []);
+            }
+            function opciones(grupo) {
+                var cont = {};
+                clientes.forEach(function (c) {
+                    var vistos = {};
+                    c.fichas.forEach(function (fi) { var v = fi[grupo]; if (v && !vistos[v]) { vistos[v] = 1; cont[v] = (cont[v] || 0) + 1; } });
+                });
+                var box = $('f-' + grupo);
+                box.innerHTML = '';
+                Object.keys(cont).sort(function (a, b) { return a.localeCompare(b, 'es'); }).forEach(function (v) {
+                    var lab = el('label', 'filtro-op');
+                    var s = el('span');
+                    var inp = el('input'); inp.type = 'checkbox'; inp.value = v;
+                    inp.checked = sel[grupo].indexOf(v) !== -1;
+                    inp.addEventListener('change', function () {
+                        if (inp.checked) sel[grupo].push(v); else sel[grupo] = sel[grupo].filter(function (x) { return x !== v; });
+                        pintar();
+                    });
+                    s.appendChild(inp); s.appendChild(document.createTextNode(v));
+                    lab.appendChild(s); lab.appendChild(el('i', null, String(cont[v])));
+                    box.appendChild(lab);
+                });
+            }
+            function nFiltros() { return sel.tema.length + sel.estatus.length + sel.lugar.length; }
+            function pintar() {
+                var t = norm(q.value.trim());
+                var hayFiltros = nFiltros() > 0;
+                var res = [];
+                clientes.forEach(function (c) {
+                    var validas = c.fichas.filter(pasaFiltros);
+                    if (hayFiltros && !validas.length) return;
+                    if (!t) { res.push({ c: c, m: hayFiltros ? validas : null }); return; }
+                    var porNombre = norm(c.nombre).indexOf(t) !== -1;
+                    var coinciden = validas.filter(function (fi) { return textoFicha(fi).indexOf(t) !== -1; });
+                    if (porNombre || coinciden.length) res.push({ c: c, m: coinciden.length ? coinciden : null });
+                });
+                var o = orden.value;
+                res.sort(function (a, b) {
+                    if (o === 'nombre') return a.c.nombre.localeCompare(b.c.nombre, 'es');
+                    if (o === 'fichas') return b.c.fichas.length - a.c.fichas.length;
+                    return (b.c.ultima || '').localeCompare(a.c.ultima || '');
+                });
+                lista.innerHTML = '';
+                res.forEach(function (r) { lista.appendChild(tarjeta(r.c, r.m)); });
+                var n = nFiltros();
+                cuenta.textContent = res.length + ' de ' + clientes.length + (clientes.length === 1 ? ' cliente' : ' clientes') + (n ? ' · ' + n + (n === 1 ? ' filtro activo' : ' filtros activos') : '');
+                vacio.style.display = res.length ? 'none' : 'block';
+                $('n-filtros').textContent = n ? String(n) : '';
+                $('n-filtros-movil').textContent = n ? String(n) : '';
+            }
+            function limpiarFiltros() { sel = { tema: [], estatus: [], lugar: [] }; GRUPOS.forEach(opciones); pintar(); }
+
+            var CLAVE_PANEL = 'fidback_rpat_filtros_contraidos';
+            function esMovil() { return window.matchMedia('(max-width: 900px)').matches; }
+            function contraer(si) {
+                layout.classList.toggle('filtros-contraidos', si);
+                try { localStorage.setItem(CLAVE_PANEL, si ? '1' : '0'); } catch (e) {}
+            }
+            function abrirMovil(si) { panel.classList.toggle('abierto', si); overlay.classList.toggle('abierto', si); }
+            try { if (localStorage.getItem(CLAVE_PANEL) === '1') layout.classList.add('filtros-contraidos'); } catch (e) {}
+            $('btn-contraer').addEventListener('click', function () { if (esMovil()) abrirMovil(false); else contraer(true); });
+            $('filtros-tab').addEventListener('click', function () { contraer(false); });
+            $('btn-filtros-movil').addEventListener('click', function () { abrirMovil(true); });
+            overlay.addEventListener('click', function () { abrirMovil(false); });
+            $('btn-limpiar').addEventListener('click', limpiarFiltros);
+            $('idx-reset').addEventListener('click', function () { q.value = ''; limpiarFiltros(); });
+            q.addEventListener('input', pintar);
+            orden.addEventListener('change', pintar);
+
+            function leerFichas(c) {
+                return fetch(c.portal + 'fichas.json?v=' + Date.now(), { cache: 'no-store' })
+                    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                    .then(function (data) {
+                        c.fichas = ((data && data.fichas) || []).map(function (fi) {
+                            if ((!fi.tema || !fi.lugar) && fi.etiqueta) {
+                                var p = fi.etiqueta.split('·');
+                                fi.tema = fi.tema || (p[0] || '').trim();
+                                fi.lugar = fi.lugar || (p[1] || '').trim();
+                            }
+                            return fi;
+                        });
+                    })
+                    .catch(function () { c.fichas = []; c.error = true; })
+                    .then(function () {
+                        c.ultima = c.fichas.reduce(function (m, fi) { return (fi.fecha || '') > m ? fi.fecha : m; }, '');
+                    });
+            }
+
+            fetch('clientes.json?v=' + Date.now(), { cache: 'no-store' })
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+                .then(function (data) {
+                    clientes = ((data && data.clientes) || []).map(function (c) {
+                        return { nombre: c.nombre, portal: c.portal.replace(/\/?$/, '/'), alta: c.alta, fichas: [] };
+                    });
+                    return Promise.all(clientes.map(leerFichas));
+                })
+                .then(function () {
+                    $('kpi-clientes').textContent = String(clientes.length);
+                    $('kpi-fichas').textContent = String(todasLasFichas().length);
+                    GRUPOS.forEach(opciones);
+                    pintar();
+                })
+                .catch(function () { cuenta.textContent = 'No se pudieron cargar los clientes. Recargue la página.'; });
+        })();
+    </script>
+</body>
+</html>
