@@ -197,7 +197,7 @@
     .panel-kpi-value {
         font-size: 1.35rem;
     }
-    .fidback-mark span {
+    .sticky-nav .fidback-mark span {
         display: none;
     }
 }
