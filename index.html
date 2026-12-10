@@ -5,28 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Panel de Clientes · Ramírez Palos &amp; Aréchiga Temores</title>
-    <script src="assets/acceso.js?v=20261210c"></script>
+    <script src="assets/acceso.js?v=20261210e"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/fidback.css?v=20261210c">
-    <link rel="stylesheet" href="assets/panel.css?v=20261210c">
+    <link rel="stylesheet" href="assets/fidback.css?v=20261210e">
+    <link rel="stylesheet" href="assets/panel.css?v=20261210e">
 </head>
 <body>
 
     <!-- PANTALLA DE ACCESO -->
-    <div id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
-        <div class="lock-card">
-            <div class="logo-wrapper lock-logo-card">
-                <img src="assets/logo-fidback.png" alt="FIDBACK · Back office en fideicomisos" class="lock-fidback-logo">
+    <div id="lock-screen" class="lock-panel" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+        <div class="lock-stack">
+            <div class="lock-card lock-card-rpat">
+                <img src="assets/logo-rpat.png" alt="Ramírez Palos &amp; Aréchiga Temores" class="lock-rpat-logo" onerror="this.outerHTML='&lt;span class=&quot;logo-respaldo&quot; style=&quot;display:inline-block&quot;&gt;RPAT&lt;/span&gt;'">
+                <div class="lock-kicker">Panel de clientes</div>
+                <h1 id="lock-title" class="lock-title">Acceso del despacho</h1>
+                <p class="lock-subtitle">Ingrese la clave del despacho para consultar los portales de sus clientes.</p>
+                <form id="lock-form" class="lock-input-group" autocomplete="off">
+                    <input type="password" id="lock-password" class="lock-input" placeholder="CLAVE DE ACCESO" aria-label="Clave de acceso" required>
+                    <button type="submit" class="lock-btn">Entrar al panel</button>
+                </form>
+                <div id="lock-error" class="lock-error" aria-live="polite"></div>
             </div>
-            <h1 id="lock-title" class="lock-title">Panel de Clientes</h1>
-            <p class="lock-subtitle">Ramírez Palos &amp; Aréchiga Temores · Ingrese la clave del despacho para consultar los portales de sus clientes.</p>
-            <form id="lock-form" class="lock-input-group" autocomplete="off">
-                <input type="password" id="lock-password" class="lock-input" placeholder="CLAVE DE ACCESO" aria-label="Clave de acceso" required>
-                <button type="submit" class="lock-btn">Entrar al panel</button>
-            </form>
-            <div id="lock-error" class="lock-error" aria-live="polite"></div>
+            <div class="lock-operado">
+                <img src="assets/fidback-imagotipo.png" alt="" class="lock-fb-icon">
+                <div class="lock-operado-txt">
+                    <span>Operado por</span>
+                    <img src="assets/logo-fidback-wordmark.png" alt="FIDBACK" class="lock-fb-word">
+                </div>
+            </div>
         </div>
     </div>
 
@@ -34,7 +42,7 @@
     <header class="sticky-nav">
         <div class="nav-container">
             <a href="./" class="logo-wrapper" aria-label="Inicio">
-                <img src="assets/logo-fidback-wordmark.png" alt="FIDBACK" class="nav-fidback-logo">
+                <img src="assets/fidback-lockup.png" alt="FIDBACK" class="nav-fidback-logo">
             </a>
             <div class="nav-client-group">
                 <span class="logo-capsula">
@@ -124,7 +132,14 @@
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-logos-stack">
-                <img src="assets/logo-fidback.png" alt="FIDBACK · Back office en fideicomisos" class="footer-fidback-logo">
+                <div class="footer-marcas">
+                    <div class="footer-marca-fila">
+                        <img src="assets/fidback-lockup.png" alt="FIDBACK" class="footer-logo-igual footer-fidback">
+                        <span class="footer-marca-de">una marca de</span>
+                        <img src="assets/logo-doxus-blanco.png" alt="DOXUS" class="footer-logo-igual footer-doxus">
+                    </div>
+                    <img src="assets/logo-coparmex-blanco.png" alt="COPARMEX" class="footer-logo-igual footer-coparmex">
+                </div>
             </div>
             <div class="footer-texts">
                 <div class="footer-signature">FIDBACK · Back office en fideicomisos<span>Panel preparado para Ramírez Palos &amp; Aréchiga Temores</span></div>

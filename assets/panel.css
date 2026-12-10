@@ -1,9 +1,89 @@
 /* Panel de clientes · FIDBACK (se suma a fidback.css) */
 
 /* Logos de FIDBACK */
-.nav-fidback-logo { height: 26px; width: auto; display: block; }
-.footer-fidback-logo { height: 56px; width: auto; display: block; }
-.lock-fidback-logo { height: 92px; width: auto; display: block; }
+.nav-fidback-logo { height: 30px; width: auto; display: block; }
+
+/* Pantalla de acceso: RPAT al centro, FIDBACK como base */
+#lock-screen.lock-panel {
+    background:
+        radial-gradient(circle at 50% 35%, rgba(255, 188, 6, 0.10), transparent 55%),
+        #262a36;
+}
+.lock-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    width: 100%;
+    max-width: 460px;
+}
+.lock-card-rpat {
+    border-top: 6px solid var(--fb-yellow);
+    padding-top: 2.5rem;
+}
+.lock-rpat-logo {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto 1.6rem;
+}
+.lock-kicker {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-slate);
+    margin-bottom: 0.35rem;
+}
+.lock-operado {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.lock-fb-icon { height: 40px; width: auto; display: block; }
+.lock-operado-txt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.lock-operado-txt span {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+.lock-fb-word { height: 16px; width: auto; display: block; }
+
+/* Pie: logos del mismo alto, COPARMEX abajo */
+.footer-marcas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+}
+.footer-marca-fila {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.9rem;
+}
+/* Alturas ajustadas a ojo: los recuadros (imagotipo y COPARMEX) miden lo mismo
+   y las letras de FIDBACK y DOXUS quedan del mismo tamaño */
+.footer-logo-igual { width: auto; display: block; }
+.footer-fidback { height: 32px; }
+.footer-doxus { height: 15px; }
+.footer-coparmex { height: 32px; }
+.footer-marca-de {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    white-space: nowrap;
+}
+.footer-coparmex { opacity: 0.9; margin-top: 0.25rem; }
 
 /* Resumen numérico */
 .panel-kpis {
@@ -166,7 +246,10 @@
         font-size: 1.35rem;
     }
     .nav-fidback-logo {
-        height: 22px;
+        height: 24px;
+    }
+    .lock-rpat-logo {
+        max-width: 240px;
     }
 }
 
