@@ -1,43 +1,9 @@
-/* Panel de clientes RPAT · operado por FIDBACK (se suma a rpat.css) */
+/* Panel de clientes · FIDBACK (se suma a fidback.css) */
 
-/* Sello "Operado por FIDBACK" */
-.fidback-mark {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.4rem;
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-
-.fidback-mark strong {
-    color: #ffffff;
-    font-size: 0.95rem;
-    font-weight: 900;
-    letter-spacing: 0.18em;
-}
-
-.fidback-mark strong i {
-    font-style: normal;
-    color: var(--rpat-sky);
-}
-
-.fidback-mark-lock {
-    color: var(--text-slate);
-    margin-top: 1.25rem;
-    justify-content: center;
-}
-
-.fidback-mark-lock strong {
-    color: var(--rpat-navy);
-}
-
-.fidback-mark-lock strong i {
-    color: var(--rpat-blue);
-}
+/* Logos de FIDBACK */
+.nav-fidback-logo { height: 26px; width: auto; display: block; }
+.footer-fidback-logo { height: 56px; width: auto; display: block; }
+.lock-fidback-logo { height: 92px; width: auto; display: block; }
 
 /* Resumen numérico */
 .panel-kpis {
@@ -65,7 +31,7 @@
 .panel-kpi-value {
     font-size: 1.6rem;
     font-weight: 900;
-    color: var(--rpat-navy);
+    color: var(--fb-blue);
     line-height: 1.2;
 }
 
@@ -82,7 +48,7 @@
     gap: 0.6rem;
     background-color: #ffffff;
     border: 1px solid var(--border-color);
-    border-top: 5px solid var(--rpat-wine);
+    border-top: 5px solid var(--fb-yellow);
     border-radius: var(--radius-sub);
     padding: 1.25rem 1.35rem;
     transition: var(--transition);
@@ -96,7 +62,7 @@
 .cli-name {
     font-size: 1.3rem;
     font-weight: 800;
-    color: var(--rpat-navy);
+    color: var(--fb-blue);
     line-height: 1.25;
 }
 
@@ -110,7 +76,7 @@
 }
 
 .cli-meta strong {
-    color: var(--rpat-navy);
+    color: var(--fb-blue);
 }
 
 .cli-temas {
@@ -122,8 +88,8 @@
 .cli-tema {
     font-size: 0.72rem;
     font-weight: 700;
-    color: var(--rpat-navy);
-    background-color: rgba(14, 82, 131, 0.08);
+    color: var(--fb-blue);
+    background-color: rgba(38, 42, 54, 0.07);
     border-radius: 999px;
     padding: 0.2rem 0.6rem;
 }
@@ -152,11 +118,13 @@
 }
 
 .cli-fichas a:hover {
-    color: var(--rpat-wine);
+    color: #000000;
+    text-decoration: underline;
+    text-decoration-color: var(--fb-yellow);
 }
 
-.cli-fichas li.cli-match a {
-    color: var(--rpat-wine);
+.cli-fichas li.cli-match {
+    background-color: rgba(255, 188, 6, 0.14);
 }
 
 .cli-fichas time {
@@ -171,14 +139,14 @@
     padding-top: 0.5rem;
     font-weight: 800;
     font-size: 0.9rem;
-    color: var(--rpat-wine);
+    color: var(--fb-blue);
     text-decoration: none;
-    border-bottom: 2px solid var(--rpat-wine);
+    border-bottom: 2px solid var(--fb-yellow);
 }
 
 .cli-go:hover {
-    color: var(--rpat-wine-hover);
-    border-bottom-color: var(--rpat-wine-hover);
+    color: #000000;
+    border-bottom-color: var(--fb-yellow-hover);
 }
 
 .cli-note {
@@ -197,7 +165,16 @@
     .panel-kpi-value {
         font-size: 1.35rem;
     }
-    .sticky-nav .fidback-mark span {
-        display: none;
+    .nav-fidback-logo {
+        height: 22px;
     }
+}
+
+.footer-signature span {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.6);
 }
