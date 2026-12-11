@@ -54,7 +54,7 @@
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.6);
 }
-.lock-fb-word { height: 16px; width: auto; display: block; }
+.lock-fb-word { height: 15px; width: auto; display: block; }
 
 /* Pie: logos del mismo alto, COPARMEX abajo */
 .footer-marcas {
@@ -84,6 +84,12 @@
     white-space: nowrap;
 }
 .footer-coparmex { opacity: 0.9; margin-top: 0.25rem; }
+.footer-marca-de-grupo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    white-space: nowrap;
+}
 
 /* Resumen numérico */
 .panel-kpis {
@@ -246,7 +252,11 @@
         font-size: 1.35rem;
     }
     .nav-fidback-logo {
-        height: 24px;
+        height: 30px;
+    }
+    .sticky-nav .nav-client,
+    .sticky-nav .nav-divider {
+        display: none;
     }
     .lock-rpat-logo {
         max-width: 240px;
